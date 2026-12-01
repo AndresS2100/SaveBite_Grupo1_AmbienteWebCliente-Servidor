@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,11 +35,12 @@
 
             <h2>Ofertas del día</h2>
 
+            <div class="productos">
             <article class="producto">
-                <h3>Reposteria</h3>
+                <h3>Repostería</h3>
                 <p>Comercio: Musmanni</p>
                 <p>Precio: ₡500.00</p>
-                <p class="Precio">Precio SaveBite: ₡400.00</p>
+                <p class="precio">Precio SaveBite: ₡400.00</p>
                 <p>Disponibles: 10 Unidades</p>
 
                 <button type="button">Ver producto</button>
@@ -47,9 +48,9 @@
 
             <article class="producto">
                 <h3>Verduras</h3>
-                <p>Comercio: Verduleria el Maná</p>
+                <p>Comercio: Verdulería El Maná</p>
                 <p>Precio: ₡300.00</p>
-                <p class="Precio">Precio SaveBite: ₡250.00</p>
+                <p class="precio">Precio SaveBite: ₡250.00</p>
                 <p>Disponibles: 5 Unidades</p>
 
                 <button type="button">Ver producto</button>
@@ -57,34 +58,52 @@
 
             <article class="producto">
                 <h3>Combo</h3>
-                <p>Comercio: Restaurante MacDonald</p>
-                <p>Precio: 1400.00</p>
-                <p class="Precio">Precio SaveBite: ₡950.00</p>
+                <p>Comercio: Restaurante McDonald's</p>
+                <p>Precio: ₡1400.00</p>
+                <p class="precio">Precio SaveBite: ₡950.00</p>
                 <p>Disponibles: 8 Unidades</p>
 
                 <button type="button">Ver producto</button>
             </article>
+            </div>
 
-            <section id="nosotros">
-                <h2>Sobre nosotros</h2>
+        </section>
 
-                <p>SaveBite es una que conecta con muhcs comerecios con consumidores para 
-                    aprovechar los alimentos dia con dia y ofrecer los mejores precios
-                    del mercado.
-                </p>
-            </section>   
-                
+        <section id="nosotros">
+            <h2>Sobre nosotros</h2>
+
+            <p>SaveBite es una plataforma que conecta a muchos comercios con consumidores para
+                aprovechar los alimentos día con día y ofrecer los mejores precios
+                del mercado.
+            </p>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+
+            <p>¿Tienes dudas o quieres registrar tu comercio? Escríbenos.</p>
+
+            <form>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+
+                <label for="correo">Correo:</label>
+                <input type="email" id="correo" name="correo" required>
+
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
         </section>
     </main>
 
     <footer>
-        <P>SAVEBITE</P>
+        <p>SAVEBITE</p>
         <p>&copy; 2026 SaveBite. Todos los derechos reservados.</p>
-        <P> Universidad Fidélitas</P>
-        <p> Grupo 1</p>
+        <p>Universidad Fidélitas</p>
+        <p>Grupo 1</p>
     </footer>
 
-    <script src="script.js"></script>
-    
 </body>
 </html>

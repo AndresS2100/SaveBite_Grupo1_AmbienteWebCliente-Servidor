@@ -1,106 +1,241 @@
-/* Encabezado */
+/* ===== Colores de SaveBite ===== */
+:root {
+    --verde: #245b37;
+    --verde-oscuro: #183d27;
+    --verde-claro: #e1eee3;
+    --fondo: #f4f8f5;
+    --panel: #ffffff;
+    --borde: #d6e4d9;
+    --texto: #1f2a24;
+    --suave: #5a6a60;
+    --acento: #b45309;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+
+/* ===== Encabezado ===== */
 header {
-    background-color: #245b37;
+    background-color: var(--verde);
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 30px 16px 24px;
 }
 
 header h1 {
-    font-size: 36px;
+    margin: 0;
+    font-size: 2.6rem;
+    letter-spacing: 1px;
 }
 
-/* Menu de navegacion */
+header p {
+    margin: 4px 0 0;
+    color: var(--verde-claro);
+}
+
+/* ===== Menú de navegación ===== */
 nav {
-    background-color: #183d27;
-    padding: 10px;
+    background-color: var(--verde-oscuro);
+    position: sticky;
+    top: 0;
 }
 
 nav ul {
     list-style-type: none;
     text-align: center;
-    padding: 0;
+    margin: 0;
+    padding: 10px 0;
 }
 
 nav li {
-    display: inline;
-    margin: 15px;
+    display: inline-block;
+    margin: 0 6px;
 }
 
 nav a {
+    display: block;
     color: white;
     text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: background-color 0.2s;
 }
 
-/* Contenido principal */
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Contenido principal ===== */
 main {
-    width: 90%;
-    margin: auto;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px 24px;
 }
 
 section {
-    background-color: white;
-    margin: 20px 0;
-    padding: 20px;
-    border-radius: 8px;
+    background-color: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    margin-top: 24px;
+    padding: 24px;
+    scroll-margin-top: 70px;
+    animation: aparecer 0.4s ease;
 }
 
 h2 {
-    color: #245b37;
+    color: var(--verde);
+    margin-top: 0;
 }
 
-/* Bienvenida */
+/* ===== Bienvenida ===== */
 .bienvenida {
     text-align: center;
-    background-color: #e1eee3;
+    background-color: var(--verde-claro);
+    border-color: var(--verde-claro);
 }
 
-/* Productos */
+.bienvenida p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== Productos ===== */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
 .producto {
-    background-color: #f5f7f5;
-    margin: 15px 0;
+    background-color: var(--fondo);
     padding: 20px;
-    border: 1px solid #cccccc;
-    border-radius: 8px;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.producto:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(24, 61, 39, 0.12);
 }
 
 .producto h3 {
-    color: #245b37;
+    color: var(--verde);
+    margin: 0 0 8px;
 }
 
-.precio {
-    color: #245b37;
+.producto p {
+    margin: 4px 0;
+    color: var(--suave);
+}
+
+.producto .precio {
+    color: var(--acento);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* ===== Botones ===== */
+button {
+    background-color: var(--verde);
+    color: white;
+    padding: 10px 20px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: var(--verde-oscuro);
+}
+
+/* ===== Formulario de contacto ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+}
+
+label {
+    margin-top: 10px;
     font-weight: bold;
 }
 
-/* Botones */
-button {
-    background-color: #245b37;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+input,
+textarea {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
 }
 
-/* Pie de pagina */
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--verde);
+    border-color: var(--verde);
+}
+
+form button {
+    align-self: flex-start;
+}
+
+/* ===== Pie de página ===== */
 footer {
-    background-color: #183d27;
-    color: white;
+    background-color: var(--verde-oscuro);
+    color: var(--verde-claro);
     text-align: center;
     padding: 20px;
+    margin-top: 24px;
 }
 
-/* Adaptacion para celulares */
+footer p {
+    margin: 2px 0;
+}
+
+/* ===== Animación ===== */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Adaptación para celulares ===== */
 @media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
 
     nav li {
-        display: block;
-        margin: 10px;
+        margin: 0 2px;
     }
 
-    main {
-        width: 95%;
+    nav a {
+        padding: 6px 8px;
     }
 
+    section {
+        padding: 18px;
+    }
 }
