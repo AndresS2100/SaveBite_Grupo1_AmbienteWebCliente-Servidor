@@ -48,11 +48,55 @@ function App() {
 
             <main>
                 <section id="inicio" className="bienvenida">
-                    <h2>Bienvenido a SaveBite</h2>
-                    <p>
-                        Descubre las mejores ofertas y ahorra en tus compras diarias
-                        mientras ayudas a reducir el desperdicio de alimentos.
-                    </p>
+                    <div className="bienvenida-contenido">
+        <span className="etiqueta-inicio">
+            AHORRA DINERO · REDUCE EL DESPERDICIO
+        </span>
+
+        <h2>
+            Alimentos increíbles,
+            <span> precios irresistibles.</span>
+        </h2>
+
+        <p>
+            Descubre ofertas de alimentos de calidad cerca de ti.
+            Aprovecha los excedentes de los comercios, ahorra en tus
+            compras y ayuda a construir un futuro más sostenible.
+        </p>
+
+        <div className="acciones-inicio">
+            <a href="#ofertas" className="boton-inicio">
+                Explorar ofertas
+            </a>
+
+            <a href="#nosotros" className="boton-inicio secundario-inicio">
+                Conocer SaveBite
+            </a>
+        </div>
+
+        <div className="estadisticas-inicio">
+            <div>
+                <strong>Menos desperdicio</strong>
+                <span>Más aprovechamiento</span>
+            </div>
+
+            <div>
+                <strong>Mejores precios</strong>
+                <span>Más ahorro para todos</span>
+            </div>
+        </div>
+    </div>
+
+    <div className="imagen-inicio">
+        <img
+            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900"
+            alt="Alimentos frescos y vegetales"
+        />
+        <div className="mensaje-imagen">
+            <strong>¡Aprovecha cada alimento!</strong>
+            <span>Buenas ofertas, mejores decisiones.</span>
+        </div>
+    </div>
                 </section>
 
                 <section id="ofertas">
