@@ -9,6 +9,7 @@ function App() {
     const [categoria, setCategoria] = useState("");
     const [seleccionada, setSeleccionada] = useState(null);
     const [error, setError] = useState("");
+    const [menuAbierto, setMenuAbierto] = useState(false);
 
     function cargarOfertas() {
         const url = categoria ? `/api/ofertas?categoria=${categoria}` : "/api/ofertas";
@@ -33,16 +34,35 @@ function App() {
     return (
         <>
             <header>
-                <h1>SaveBite</h1>
-                <p>El mejor para ahorrar</p>
+                <div className="header-contenido">
+                    <div className="header-marca">
+                        <h1>SaveBite</h1>
+                        <p>El mejor para ahorrar</p>
+                    </div>
+                    <button
+                        className="menu-toggle"
+                        type="button"
+                        aria-label={menuAbierto ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
+                        aria-expanded={menuAbierto}
+                        aria-controls="menu-principal"
+                        onClick={() => setMenuAbierto(!menuAbierto)}
+                    >
+                        <span className="menu-toggle-icon" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                        <span>Menú</span>
+                    </button>
+                </div>
             </header>
 
             <nav>
-                <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#ofertas">Ofertas</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
+                <ul id="menu-principal" className={menuAbierto ? "menu-abierto" : ""}>
+                    <li><a href="#inicio" onClick={() => setMenuAbierto(false)}>Inicio</a></li>
+                    <li><a href="#ofertas" onClick={() => setMenuAbierto(false)}>Ofertas</a></li>
+                    <li><a href="#nosotros" onClick={() => setMenuAbierto(false)}>Nosotros</a></li>
+                    <li><a href="#contacto" onClick={() => setMenuAbierto(false)}>Contacto</a></li>
                 </ul>
             </nav>
 
